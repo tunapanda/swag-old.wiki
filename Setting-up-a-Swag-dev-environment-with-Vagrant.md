@@ -1,7 +1,6 @@
 Especially if you don't have access to a server you can configure to host it, the the easiest way to set up a Swag development environment is with a virtual machine. Tunapanda's provisioning system can automatically configure and deploy such a virtual machine.
 
-Here's what you'll need to do:
-
+## Provisioning a fresh VM
 1. Install a recent version of [Vagrant](http://www.vagrantup.com)
 1. Clone the provisioning system
   1. `git clone https://github.com/tunapanda/provision/`
@@ -10,7 +9,7 @@ Here's what you'll need to do:
   1. `cp localconfig.yml.defaults localconfig.yml`
   1. Edit this file: 
     * set `platform` to `vm`
-      * Vagrant will do the right thing if you leave this set to `auto`, but explicitly specifying the platform means it will also run correctly if you want to ssh in and provision locally. 
+      * Vagrant will do the right thing if you leave this set to `auto`, but explicitly specifying the platform means it will also run correctly if ssh in and run the provisioning script locally (see below).
     * set `profile` to `swag_dev`
 1. Bring up the virtual machine
   1. `vagrant up`
@@ -20,3 +19,18 @@ Here's what you'll need to do:
 You should now be able to access either service by opening the corresponding hostname into your browser. 
 
 To edit the code, you will need to connect via ssh (`vagrant ssh`), and then look in `/usr/local/tunapanda/data/...`
+
+## Re-running the provisioning scripts 
+### Reboot/reread VM config, then re-run provisioning (if in doubt, do this)
+1. `git pull`  # in the provisioning/ dir on your host machine
+1. `vagrant reload --provision`
+
+### Just re-run provisioning (for simple updates)
+1. `git pull`  # in the provisioning/ dir on your host machine
+1. `vagrant provision`
+
+### Just re-run provisioning, via ssh shell (prints output with no delays and pretty colors)
+1. `git pull`  # in the provisioning/ dir on your host machine
+1. Ensure that you have set `platform` to `vm` in your `localconfig.yml`
+1. `vagrant ssh`
+1. `sudo /usr/local/tunapanda/provision/scripts/provision.py`
