@@ -18,7 +18,7 @@ Especially if you don't have access to a server you can configure to host it, th
 
 You should now be able to access either service by opening the corresponding hostname into your browser. 
 
-To edit the code, you will need to connect via ssh (`vagrant ssh`), and then look in `/usr/local/tunapanda/data/...`
+The code for Swag and Learninglocker will be available in the a subdirectory of the repo called `modules` or `vm_data`. If you open a shell on the VM (`vagrant ssh`), that directory will also be accessible at `/usr/local/tunapanda/provision/`
 
 ## Re-running the provisioning scripts 
 ### Reboot/reread VM config, then re-run provisioning (if in doubt, do this)
