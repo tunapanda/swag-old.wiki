@@ -22,7 +22,7 @@ You should now be able to access either service by opening the corresponding hos
 Some manual setup is currently required for Learning Locker:
 
 1. Open to the Learning Locker hostname printed at the end of the provisioning process in your web browser
-1. Log in as `vagrant@BASE_TLD` (for example, if the learninglocker hostname is `learninglocker.swag.dev.tunapanda.org`, you would use `vagrant@swag.dev.tunapanda.org`)
+1. Log in as `vagrant@BASE_TLD` (for example, if the learninglocker hostname is `learninglocker.swag.dev.tunapanda.org`, you would use `vagrant@swag.dev.tunapanda.org`) with the password `Tunapanda2`
 1. Click LRSes in the sidebar
 1. Click "add" and create a new LRS called "Swag"
 
