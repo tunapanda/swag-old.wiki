@@ -14,11 +14,20 @@ Especially if you don't have access to a server you can configure to host it, th
 1. Bring up the virtual machine
   1. `vagrant up`
   1. Wait. Provisioning starts automatically but can take anywhere from 5-20 minutes, depending on your host computer and network connection. Vagrant also tends to buffer big chunks of output from the provisioning script before printing them, so there can be long periods that may look like the script has frozen. Give it time. If you want to investigate more closely, you can open a shell on the vm by running `vagrant ssh` from inside the `provision` directory, and looking for `ansible` processes.
-1. When provisioning is complete, it will print out a line you should add to your `/etc/hosts` file. This is required because Swag and Learninglocker each get their own name-based virtual hosts.
+1. When provisioning is complete, it will print out a line you should add to your `/etc/hosts` file. This is required because Swag and Learning Locker each get their own name-based virtual hosts.
 
 You should now be able to access either service by opening the corresponding hostname into your browser. 
 
-The code for Swag and Learninglocker will be available in the a subdirectory of the repo called `modules` or `vm_data`. If you open a shell on the VM (`vagrant ssh`), that directory will also be accessible at `/usr/local/tunapanda/provision/`
+### Setting up Learning Locker
+Some manual setup is currently required for Learning Locker:
+
+1. Open to the Learning Locker hostname printed at the end of the provisioning process in your web browser
+1. Log in as `vagrant@BASE_TLD` (for example, if the learninglocker hostname is `learninglocker.swag.dev.tunapanda.org`, you would use `vagrant@swag.dev.tunapanda.org`)
+1. Click LRSes in the sidebar
+1. Click "add" and create a new LRS called "Swag"
+
+### Where's the code?
+The code for Swag and Learning Locker will be available in the a subdirectory of the repo called `modules` or `vm_data`. If you open a shell on the VM (`vagrant ssh`), that directory will also be accessible at `/usr/local/tunapanda/provision/`
 
 ## Re-running the provisioning scripts 
 ### Reboot/reread VM config, then re-run provisioning (if in doubt, do this)
