@@ -9,7 +9,7 @@ Especially if you don't have access to a server you can configure to host it, th
   1. `cp localconfig.yml.defaults localconfig.yml`
   1. Edit this file: 
     * set `platform` to `vm`
-      * Vagrant will do the right thing if you leave this set to `auto`, but explicitly specifying the platform means it will also run correctly if ssh in and run the provisioning script locally (see below).
+      * Vagrant will do the right thing if you leave this set to `auto`, but explicitly specifying the platform means it will also run correctly if you `vagrant ssh` in and run the provisioning script locally (see below).
     * set `profile` to `swag_dev`
 1. Bring up the virtual machine
   1. `vagrant up`
