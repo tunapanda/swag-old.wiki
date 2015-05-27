@@ -25,6 +25,9 @@ Some manual setup is currently required for Learning Locker:
 1. Log in as `vagrant@BASE_TLD` (for example, if the learninglocker hostname is `learninglocker.swag.dev.tunapanda.org`, you would use `vagrant@swag.dev.tunapanda.org`) with the password `Tunapanda2`
 1. Click `LRSs` in the sidebar
 1. Click "Create an LRS" and create a new LRS called "Swag"
+1. On the LRS dashboard, click the name of your new LRS
+1. Click `Manage Clients`
+1. Edit `/usr/local/tunapanda/provision/modules/swagportal/config.ini` and change the `xapiUsername` and `xapiPassword` settings to match what is displayed in your browser.
 
 ### Where's the code?
 The code for Swag and Learning Locker will be available in the a subdirectory of the repo called `modules` or `vm_data`. If you open a shell on the VM (`vagrant ssh`), that directory will also be accessible at `/usr/local/tunapanda/provision/`
