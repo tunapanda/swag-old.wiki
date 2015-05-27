@@ -28,6 +28,7 @@ Some manual setup is currently required for Learning Locker:
 1. On the LRS dashboard, click the name of your new LRS
 1. Click `Manage Clients`
 1. Edit `/usr/local/tunapanda/provision/modules/swagportal/config.ini` and change the `xapiUsername` and `xapiPassword` settings to match what is displayed in your browser.
+  * Note: Learninglocker tends to display these values with newlines in the middle. Do not include the newlines when you put them into the config file.
 
 ### Where's the code?
 The code for Swag and Learning Locker will be available in the a subdirectory of the repo called `modules` or `vm_data`. If you open a shell on the VM (`vagrant ssh`), that directory will also be accessible at `/usr/local/tunapanda/provision/`
